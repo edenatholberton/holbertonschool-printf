@@ -7,4 +7,7 @@
 
 int _printf(const char *format, ...);
 
+int print_digits(unsigned int n);
+int print_int(int n);
+
 #endif

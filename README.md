@@ -1,14 +1,6 @@
-0. Write a function that produces output according to a format.
+# C - printf
 
-Prototype: int _printf(const char *format, ...);
-Returns: the number of characters printed (excluding the null byte used to end output to strings)
-write output to stdout, the standard output stream
-format is a character string. The format string is composed of zero or more directives. See man 3 printf for more detail. You need to handle the following conversion specifiers:
-c
-s
-%
-You don't have to reproduce the buffer handling of the C library printf function
-You don't have to handle the flag characters
-You don't have to handle field width
-You don't have to handle precision
-You don't have to handle the length modifiers
+- main.h: the prototypes for the functions in task0.c and task1.c.
+- task0.c: _printf, which reads a format string and prints c, s, %, d and i, then returns how many characters it printed.
+- task1.c: print_int and print_digits, the two helpers that print a whole number, with a minus sign when it is below zero.
+
