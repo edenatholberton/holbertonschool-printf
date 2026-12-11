@@ -1,0 +1,24 @@
+.TH _PRINTF 3 "December 2026" "holbertonschool-printf" "Library Functions Manual"
+.SH NAME
+_printf \- prints text with values filled in
+.SH SYNOPSIS
+.nf
+#include "main.h"
+
+int _printf(const char *format, ...);
+.fi
+.SH DESCRIPTION
+_printf prints text to the screen.
+It replaces each specifier, like %d, with its value.
+It gives back how many characters it printed.
+.PP
+It handles these specifiers: c, s, %, d and i.
+.SH RETURN VALUE
+_printf returns the number of characters it printed.
+If a % is the last character, with no letter after it, _printf returns -1.
+.SH EXAMPLES
+.nf
+_printf("Hi %c\en", 'x');
+.fi
+.PP
+This prints Hi x and gives back 5.
