@@ -15,7 +15,7 @@ It gives back how many characters it printed.
 It handles these specifiers: c, s, %, d and i.
 .SH RETURN VALUE
 _printf returns the number of characters it printed.
-If a % is the last character, with no letter after it, _printf returns -1.
+If a % is the last character, with no letter after it, or if format is NULL, _printf returns -1.
 .SH EXAMPLES
 .nf
 _printf("Hi %c\en", 'x');

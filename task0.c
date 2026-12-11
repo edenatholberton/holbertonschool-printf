@@ -61,21 +61,53 @@ int print_percent(va_list args)
 }
 
 /**
- * _printf - produces output according to a format
- * @format: the format string, with c, s, %, d and i directives
+ * print_spec - prints the next item for one format letter
+ * @c: the letter after the percent sign
+ * @args: the list of items
  *
- * Return: the number of characters printed, or -1 on a lone %
+ * Return: the number of characters printed, or -1 if the letter is unknown
  */
 
-int _printf(const char *format, ...)
+int print_spec(char c, va_list args)
 {
 	spec_t specs[] = {
 		{'c', print_char}, {'s', print_string},
 		{'%', print_percent}, {'d', print_number},
 		{'i', print_number}, {'\0', NULL}
 	};
+	int j;
+
+	j = 0;
+
+	while (specs[j].c != '\0' && specs[j].c != c)
+	{
+		j = j + 1;
+	}
+
+	if (specs[j].c == '\0')
+	{
+		return (-1);
+	}
+
+	return (specs[j].f(args));
+}
+
+/**
+ * _printf - produces output according to a format
+ * @format: the format string, with c, s, %, d and i directives
+ *
+ * Return: the number of characters printed, or -1 on a lone % or no format
+ */
+
+int _printf(const char *format, ...)
+{
 	va_list args;
-	int i, j, count;
+	int i, n, count;
+
+	if (format == NULL)
+	{
+		return (-1);
+	}
 
 	i = 0;
 	count = 0;
@@ -92,16 +124,11 @@ int _printf(const char *format, ...)
 			continue;
 		}
 
-		j = 0;
+		n = print_spec(format[i + 1], args);
 
-		while (specs[j].c != '\0' && specs[j].c != format[i + 1])
+		if (n != -1)
 		{
-			j = j + 1;
-		}
-
-		if (specs[j].c != '\0')
-		{
-			count = count + specs[j].f(args);
+			count = count + n;
 			i = i + 2;
 		}
 		else if (format[i + 1] == '\0')
