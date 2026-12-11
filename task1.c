@@ -56,3 +56,15 @@ int print_int(int n)
 	count = count + print_digits(num);
 	return (count);
 }
+
+/**
+ * print_number - takes the next whole number from the list and prints it
+ * @args: the list of items
+ *
+ * Return: the number of characters printed
+ */
+
+int print_number(va_list args)
+{
+	return (print_int(va_arg(args, int)));
+}

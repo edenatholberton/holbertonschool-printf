@@ -1,6 +1,66 @@
 #include "main.h"
 
 /**
+ * print_char - prints the next item as one character
+ * @args: the list of items
+ *
+ * Return: the number of characters printed
+ */
+
+int print_char(va_list args)
+{
+	char c;
+
+	c = va_arg(args, int);
+	write(1, &c, 1);
+	return (1);
+}
+
+/**
+ * print_string - prints the next item as text
+ * @args: the list of items
+ *
+ * Return: the number of characters printed
+ */
+
+int print_string(va_list args)
+{
+	char *str;
+	int len;
+
+	str = va_arg(args, char *);
+
+	if (str == NULL)
+	{
+		str = "(null)";
+	}
+
+	len = 0;
+
+	while (str[len] != '\0')
+	{
+		len = len + 1;
+	}
+
+	write(1, str, len);
+	return (len);
+}
+
+/**
+ * print_percent - prints one percent sign
+ * @args: the list of items, not used here
+ *
+ * Return: the number of characters printed
+ */
+
+int print_percent(va_list args)
+{
+	(void)args;
+	write(1, "%", 1);
+	return (1);
+}
+
+/**
  * _printf - produces output according to a format
  * @format: the format string, with c, s, %, d and i directives
  *
@@ -9,13 +69,13 @@
 
 int _printf(const char *format, ...)
 {
+	spec_t specs[] = {
+		{'c', print_char}, {'s', print_string},
+		{'%', print_percent}, {'d', print_number},
+		{'i', print_number}, {'\0', NULL}
+	};
 	va_list args;
-	int i;
-	int n;
-	int count;
-	int len;
-	char *str;
-	char c;
+	int i, j, count;
 
 	i = 0;
 	count = 0;
@@ -24,66 +84,34 @@ int _printf(const char *format, ...)
 
 	while (format[i] != '\0')
 	{
-		if (format[i] == '%' && format[i + 1] == 'c')
+		if (format[i] != '%')
 		{
-
-			c = va_arg(args, int);
-			write(1, &c, 1);
+			write(1, &format[i], 1);
 			count = count + 1;
-			i = i + 2;
+			i = i + 1;
+			continue;
 		}
 
-		else if (format[i] == '%' && format[i + 1] == 's')
+		j = 0;
+
+		while (specs[j].c != '\0' && specs[j].c != format[i + 1])
 		{
-			str = va_arg(args, char *);
-
-			if (str == NULL)
-				str = "(null)";
-
-
-			len = 0;
-
-			while (str[len] != '\0')
-			{
-				len = len + 1;
-			}
-
-			write(1, str, len);
-			count = count + len;
-			i = i + 2;
+			j = j + 1;
 		}
 
-		else if (format[i] == '%' && format[i + 1] == '%')
+		if (specs[j].c != '\0')
 		{
-
-			write(1, "%", 1);
-			count = count + 1;
+			count = count + specs[j].f(args);
 			i = i + 2;
 		}
-
-		else if (format[i] == '%' && format[i + 1] == 'd')
-		{
-			n = va_arg(args, int);
-			count = count + print_int(n);
-			i = i + 2;
-		}
-
-		else if (format[i] == '%' && format[i + 1] == 'i')
-		{
-			n = va_arg(args, int);
-			count = count + print_int(n);
-			i = i + 2;
-		}
-
-		else if (format[i] == '%' && format[i + 1] == '\0')
+		else if (format[i + 1] == '\0')
 		{
 			va_end(args);
 			return (-1);
 		}
-
 		else
 		{
-			write(1, &format[i], 1);
+			write(1, "%", 1);
 			count = count + 1;
 			i = i + 1;
 		}
