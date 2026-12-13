@@ -5,17 +5,6 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-/**
- * struct spec - pairs a format letter with the function that prints it
- * @c: the letter after the percent sign
- * @f: the function that prints that kind of item
- */
-
-typedef struct spec
-{
-	char c;
-	int (*f)(va_list);
-} spec_t;
 
 int _printf(const char *format, ...);
 
