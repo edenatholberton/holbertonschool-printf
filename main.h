@@ -4,7 +4,7 @@
 #include <unistd.h>
 #include <stdarg.h>
 #include <stdio.h>
-
+#include <string.h>
 /**
  * struct spec - pairs a format letter with the function that prints it
  * @c: the letter after the percent sign
