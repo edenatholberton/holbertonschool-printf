@@ -31,18 +31,11 @@ int print_string(va_list args)
 	str = va_arg(args, char *);
 
 	if (str == NULL)
-	{
 		str = "(null)";
-	}
-
-	len = 0;
-
-	while (str[len] != '\0')
-	{
-		len = len + 1;
-	}
-
+	
+	len = strlen(str);
 	write(1, str, len);
+	
 	return (len);
 }
 
@@ -70,26 +63,19 @@ int print_percent(va_list args)
 
 int print_spec(char c, va_list args)
 {
-	spec_t specs[] = {
-		{'c', print_char}, {'s', print_string},
-		{'%', print_percent}, {'d', print_number},
-		{'i', print_number}, {'\0', NULL}
-	};
-	int j;
+	if (c == 'c')
+        return (print_char(args));
 
-	j = 0;
+    if (c == 's')
+        return (print_string(args));
 
-	while (specs[j].c != '\0' && specs[j].c != c)
-	{
-		j = j + 1;
-	}
+    if (c == '%')
+        return (print_percent(args));
 
-	if (specs[j].c == '\0')
-	{
-		return (-1);
-	}
+    if (c == 'd' || c == 'i')
+        return (print_number(args));
 
-	return (specs[j].f(args));
+    return (-1);
 }
 
 /**
@@ -108,43 +94,42 @@ int _printf(const char *format, ...)
 	{
 		return (-1);
 	}
-
+	
+	va_start(args, format);
+	
 	i = 0;
 	count = 0;
-
-	va_start(args, format);
-
+	
 	while (format[i] != '\0')
 	{
 		if (format[i] != '%')
 		{
 			write(1, &format[i], 1);
 			count = count + 1;
-			i = i + 1;
-			continue;
-		}
-
-		n = print_spec(format[i + 1], args);
-
-		if (n != -1)
-		{
-			count = count + n;
-			i = i + 2;
 		}
 		else if (format[i + 1] == '\0')
-		{
-			va_end(args);
-			return (-1);
-		}
+        {
+            va_end(args);
+            return (-1);
+        }
 		else
+		{
+			n = print_spec(format[i + 1], args);
+
+		if (n == -1)
 		{
 			write(1, "%", 1);
 			count = count + 1;
 			i = i + 1;
+			continue;
 		}
+
+			count = count + n;
+			i = i + 1;
+		}
+		i = i + 1;
 	}
 
 	va_end(args);
-
 	return (count);
 }
